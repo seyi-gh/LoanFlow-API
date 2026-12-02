@@ -244,11 +244,13 @@ La aplicacion lee sus valores desde variables de entorno y define defaults de de
 
 ### Variables principales
 
+`DB_PASSWORD` y `APP_JWT_SECRET` son obligatorias: la API no arranca sin ellas. Genera el secreto con `openssl rand -base64 48`.
+
 ```env
 DB_URL=jdbc:postgresql://localhost:5432/loanflow
 DB_USERNAME=postgres
-DB_PASSWORD=loanflow123
-APP_JWT_SECRET=change_this_secret
+DB_PASSWORD=<tu_password>
+APP_JWT_SECRET=<minimo_32_caracteres_aleatorios>
 APP_JWT_EXPIRATION=86400000
 APP_JWT_ISSUER=loanflow-api
 APP_CORS_ALLOWED_ORIGIN_PATTERNS=http://localhost:3000,https://*.vercel.app
@@ -321,7 +323,7 @@ docker run --rm -p 8080:8080 \
   -e DB_URL=jdbc:postgresql://host.docker.internal:5432/loanflow \
   -e DB_USERNAME=postgres \
   -e DB_PASSWORD=postgres \
-  -e APP_JWT_SECRET=change_this_secret \
+  -e APP_JWT_SECRET="$(openssl rand -base64 48)" \
   loanflow-api
 ```
 
